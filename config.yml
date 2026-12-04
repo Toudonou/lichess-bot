@@ -1,0 +1,80 @@
+token: ""   # Your Lichess OAuth2 Token
+url: "https://lichess.org/"        # Lichess base URL
+
+# ----------------
+# ENGINE SETTINGS
+# ----------------
+engine:
+  dir: "./engines/"
+  name: "./zeno"
+  protocol: "uci"
+  uci_options:                   
+    Threads: 4 
+    Hash: 64      
+    
+# ----------------
+# CHALLENGE FILTER (Incoming Challenges)
+# ----------------
+challenge:
+  concurrency: 1
+  sort_by: "best"
+  preference: "human"
+  accept_bot: false        
+  only_bot: false          
+  # Base time range (bullet + blitz)
+  min_base: 5
+  max_base: 180
+  # Increment range
+  min_increment: 0
+  max_increment: 10
+  time_controls:
+    - bullet
+    - blitz
+    #- rapid
+    #- classical
+  modes:
+    - rated
+  variants:
+    - standard
+
+# ----------------
+# MATCHMAKING (Outgoing Challenges)
+# ----------------
+matchmaking:
+  allow_matchmaking: true
+  allow_during_games: false
+  challenge_timeout: 1
+  challenge_variant: "standard"
+  challenge_initial_time:
+    # Bullet
+    - 30
+    - 60
+    - 90
+    # Blitz
+    - 120
+    - 180
+    - 300
+    # Rapid (disabled)
+    #- 600
+    #- 900
+    #- 1200
+    #- 1800
+    # Classical (disabled)
+    #- 2700
+    #- 3600
+  challenge_increment:
+    # Bullet / Blitz
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+  challenge_mode: "rated"
+  opponent_rating_difference: 500
+  rating_preference: "none"
